@@ -17,3 +17,9 @@ window.ANNEE_MODELE = "2026";
   }catch(e){}
   document.addEventListener("DOMContentLoaded",fix);
 })();
+
+/* Pas de livraison : on masque l'option dans la réservation */
+document.addEventListener("DOMContentLoaded",function(){
+  var c=document.getElementById("cLiv");
+  if(c){ c.checked=false; var f=c.closest(".field"); if(f) f.style.display="none"; }
+});
