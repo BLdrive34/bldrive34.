@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BL Drive 34</title><meta name="description" content="Location BMW Série 1 pack M à Montpellier. Kilométrage illimité, livraison possible, réservation en 1 minute sur Snap."><meta property="og:title" content="BL Drive 34 · Location Série 1 pack M à Montpellier"><meta property="og:description" content="Kilométrage illimité, livraison où tu veux, réservation en 1 minute. Réserve ton week-end."><meta property="og:type" content="website"><meta property="og:image" content="og.jpg"><meta name="theme-color" content="#06080b"><link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><!--bl-start--><title>BL Drive 34</title>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BL Drive 34</title><meta name="description" content="Location BMW Série 1 pack M à Montpellier. Kilométrage illimité, réservation en 1 minute sur Snap."><meta property="og:title" content="BL Drive 34 · Location Série 1 pack M à Montpellier"><meta property="og:description" content="Kilométrage illimité, voiture neuve 2026, réservation en 1 minute. Réserve ton week-end."><meta property="og:type" content="website"><meta property="og:image" content="og.jpg"><meta name="theme-color" content="#06080b"><link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><!--bl-start--><title>BL Drive 34</title>
 <script>document.write('<script src="dispos.js?v='+Date.now()+'"><\/script>');</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,7 +73,7 @@ section.block{padding-block:40px}
 
 /* pricing */
 .prices{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:760px){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:760px){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}.price.wide{grid-column:1/-1}}
 .price{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:8px;align-content:start}
 .price.hot{border-color:var(--ice-dim);background:linear-gradient(180deg,#0f1c27,var(--panel))}
 .price .tag{justify-self:start;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--ice) 14%,transparent);color:var(--ice)}
@@ -104,7 +104,8 @@ section.block{padding-block:40px}
 .input:focus{border-color:var(--ice-dim);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--ice) 18%,transparent)}
 .row{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:620px){.row.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:420px){.seg button{padding:12px 10px}.seg button span{font-size:11px}}
 .seg button{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;cursor:pointer;display:grid;gap:2px}
 .seg button b{font-weight:600}
 .seg button span{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
@@ -213,7 +214,7 @@ header .wrap{padding-block:8px}
   <section class="hero wrap">
     <div class="hero-top">
       <div class="eyebrow reveal">Location · Montpellier · 34</div>
-      <h1 class="reveal d2">La Série 1 <span>pack M</span> 2025, pour ton week-end.</h1>
+      <h1 class="reveal d2">La Série 1 <span>pack M</span> 2026, pour ton week-end.</h1>
       <p class="lead reveal d3">Remise des clés à Montpellier. Tu choisis ta date, tu réserves en 1 minute, on confirme sur Snap.</p>
     </div>
     <div class="stage" id="stage" aria-label="Voiture en 3D, fais glisser pour la faire tourner">
@@ -261,6 +262,11 @@ header .wrap{padding-block:8px}
         <div class="amount" id="pWe">260 €</div>
         <ul><li>Vendredi 18h → lundi 10h</li><li>Kilométrage illimité</li><li>Parfait pour un anniv ou un mariage</li></ul>
       </article>
+      <article class="price wide">
+        <h3>SEMAINE</h3>
+        <div class="amount" id="pSem">550 €<small> / 7 jours</small></div>
+        <ul><li>7 jours, kilométrage illimité</li><li>Soit 79 € par jour</li><li>Idéal vacances, séjour ou déplacement</li></ul>
+      </article>
     </div>
   </section>
 
@@ -284,8 +290,9 @@ header .wrap{padding-block:8px}
         <div class="field">
           <span class="lbl">Formule</span>
           <div class="seg">
-            <button type="button" id="fWe" aria-pressed="true"><b>Week-end</b><span>dès 220 € · ven → lun</span></button>
-            <button type="button" id="fJour" aria-pressed="false"><b>À la journée</b><span>dès 80 € / jour</span></button>
+            <button type="button" id="fWe" aria-pressed="true"><b>Week-end</b><span>dès 220 €</span></button>
+            <button type="button" id="fJour" aria-pressed="false"><b>Journée</b><span>dès 80 €/j</span></button>
+            <button type="button" id="fSem" aria-pressed="false"><b>Semaine</b><span>550 € / 7 j</span></button>
           </div>
         </div>
 
@@ -300,18 +307,18 @@ header .wrap{padding-block:8px}
             <div class="field"><label for="hStart">Heure de récupération</label>
               <select class="input" id="hStart"></select></div>
           </div>
-          <div class="field" style="margin-top:14px">
+          <div class="field" id="joursField" style="margin-top:14px">
             <span class="lbl">Nombre de jours</span>
             <div class="stepper"><button type="button" id="dMinus" aria-label="Un jour de moins">−</button><output id="dCount">1 jour</output><button type="button" id="dPlus" aria-label="Un jour de plus">+</button></div>
           </div>
         </div>
 
-        <div class="field">
+        <div class="field" id="storyField">
           <span class="lbl">Bon plan Snap</span>
           <label class="opt" for="cStory"><input type="checkbox" id="cStory"><span><b>📸 Je partage le flyer en story</b><small id="storyTxt">En mentionnant @bl.drive34 : 220 € au lieu de 260 € le week-end.</small></span><em id="storyEm">−40 €</em></label>
         </div>
 
-        <div class="field">
+        <div class="field" hidden>
           <span class="lbl">Option</span>
           <label class="opt" for="cLiv"><input type="checkbox" id="cLiv"><span><b>🚗 Livraison où tu veux</b><small>On t'amène la voiture chez toi, à la gare, devant ton resto ou ta salle. Remise des clés en main propre.</small></span><em>+20 €</em></label>
           <div class="field" id="livBlock" hidden><label for="iLieu">Adresse ou lieu de livraison (Montpellier)</label><input class="input" id="iLieu" autocomplete="street-address" placeholder="Ex. Gare Saint-Roch"></div>
@@ -416,6 +423,7 @@ const CONFIG = {
   prixJourStory: 80,       // si le client partage en story avec mention
   prixWeekend: 260,
   prixWeekendStory: 220,
+  prixSemaine: 550,
   kmJour: 200,
   prixKmSup: 0.30,
   caution: 1500,
@@ -453,7 +461,7 @@ let BOOK=window.DISPOS||{reserves:[]};
 const BLOCKED=new Set(BOOK.reserves||[]);
 const addDays=(d,n)=>{const x=new Date(d); x.setDate(x.getDate()+n); return x;};
 const taken = f => [0,1,2,3].some(i=>BLOCKED.has(iso(addDays(f,i)))); // ven → lun
-function rangeBlocked(){ if(!S.date) return false; const [y,mo,da]=S.date.split("-").map(Number); const s=new Date(y,mo-1,da); for(let i=0;i<=S.jours;i++){ if(BLOCKED.has(iso(addDays(s,i)))) return true; } return false; }
+function rangeBlocked(){ if(!S.date) return false; const [y,mo,da]=S.date.split("-").map(Number); const s=new Date(y,mo-1,da); for(let i=0;i<=(S.formule==="sem"?7:S.jours);i++){ if(BLOCKED.has(iso(addDays(s,i)))) return true; } return false; }
 
 $("weeks").innerHTML = fris.map(f=>{
   const m=new Date(f); m.setDate(m.getDate()+3);
@@ -476,6 +484,7 @@ const tomorrow=new Date(); tomorrow.setDate(tomorrow.getDate()+1); S.date=iso(to
 
 $("fWe").onclick=()=>{S.formule="we";render();};
 $("fJour").onclick=()=>{S.formule="jour";render();};
+$("fSem").onclick=()=>{S.formule="sem";S.story=false;$("cStory").checked=false;render();};
 $("dStart").onchange=e=>{S.date=e.target.value;render();};
 $("hStart").onchange=e=>{S.heure=e.target.value;render();};
 $("dMinus").onclick=()=>{S.jours=Math.max(1,S.jours-1);render();};
@@ -491,6 +500,8 @@ function quote(){
     return {label:"Week-end"+(S.story?" (avec flyer)":""), periode:`${fr(f)} 18h → ${fr(m)} 10h`, total:S.story?CONFIG.prixWeekendStory:CONFIG.prixWeekend, km:CONFIG.kmJour*3};
   }
   if(!S.date) return null;
+  if(S.formule==="sem"){ const [y,mo,da]=S.date.split("-").map(Number); const s=new Date(y,mo-1,da); const e=new Date(s); e.setDate(e.getDate()+7);
+    return {label:"Semaine (7 jours)", periode:`${fr(s)} ${S.heure} → ${fr(e)} ${S.heure}`, total:CONFIG.prixSemaine, km:CONFIG.kmJour*7}; }
   const [y,mo,da]=S.date.split("-").map(Number); const s=new Date(y,mo-1,da); const e=new Date(s); e.setDate(e.getDate()+S.jours);
   const pj = S.story?CONFIG.prixJourStory:CONFIG.prixJour;
   return {label:`${S.jours} jour${S.jours>1?"s":""} (${eur(pj)}/j${S.story?", avec story":""})`, periode:`${fr(s)} ${S.heure} → ${fr(e)} ${S.heure}`, total:pj*S.jours, km:CONFIG.kmJour*S.jours};
@@ -507,15 +518,18 @@ function sumHTML(q){
 function render(){
   $("fWe").setAttribute("aria-pressed",S.formule==="we");
   $("fJour").setAttribute("aria-pressed",S.formule==="jour");
+  $("fSem").setAttribute("aria-pressed",S.formule==="sem");
+  $("joursField").hidden = S.formule==="sem";
+  $("storyField").hidden = S.formule==="sem";
   $("weBlock").hidden = S.formule!=="we";
-  $("jourBlock").hidden = S.formule!=="jour";
+  $("jourBlock").hidden = S.formule==="we";
   document.querySelectorAll("#fridays button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===S.friday));
   $("dCount").textContent = S.jours+" jour"+(S.jours>1?"s":"");
   $("livBlock").hidden = !S.livraison;
   if(S.formule==="we"){ $("storyTxt").textContent=`En mentionnant @${CONFIG.snap} : ${eur(CONFIG.prixWeekendStory)} au lieu de ${eur(CONFIG.prixWeekend)} le week-end.`; $("storyEm").textContent="−"+eur(CONFIG.prixWeekend-CONFIG.prixWeekendStory); }
   else { $("storyTxt").textContent=`En mentionnant @${CONFIG.snap} : ${eur(CONFIG.prixJourStory)} au lieu de ${eur(CONFIG.prixJour)} par jour.`; $("storyEm").textContent="−"+eur((CONFIG.prixJour-CONFIG.prixJourStory)*S.jours); }
   $("sum1").innerHTML = sumHTML(quote());
-  $("e1").textContent = (S.formule==="jour" && rangeBlocked()) ? "La voiture est déjà réservée sur ces dates. Choisis une autre date." : "";
+  $("e1").textContent = (S.formule!=="we" && rangeBlocked()) ? "La voiture est déjà réservée sur ces dates. Choisis une autre date." : "";
 }
 render();
 
@@ -526,8 +540,8 @@ function show(n){
 $("tab1").onclick=()=>show(1); $("tab2").onclick=()=>show(2);
 $("go2").onclick=()=>{
   if(!quote()){ $("e1").textContent="Choisis une date pour continuer."; return; }
-  if(S.formule==="jour" && S.date < iso(today)){ $("e1").textContent="Cette date est déjà passée, choisis une date à venir."; return; }
-  if(S.formule==="jour" && rangeBlocked()){ $("e1").textContent="La voiture est déjà réservée sur ces dates. Choisis une autre date."; return; }
+  if(S.formule!=="we" && S.date < iso(today)){ $("e1").textContent="Cette date est déjà passée, choisis une date à venir."; return; }
+  if(S.formule!=="we" && rangeBlocked()){ $("e1").textContent="La voiture est déjà réservée sur ces dates. Choisis une autre date."; return; }
   if(S.livraison && S.lieu.length<3){ $("e1").textContent="Indique l'adresse ou le lieu où on t'amène la voiture."; $("iLieu").focus(); return; }
   $("e1").textContent=""; show(2);
 };
@@ -547,7 +561,7 @@ $("go3").onclick=()=>{
 Formule : ${q.label}
 Dates : ${q.periode}
 Total : ${eur(q.total+liv())} · km illimités${S.livraison?"\nLivraison (+"+eur(CONFIG.livraison)+") à : "+S.lieu:""}
-Caution : ${eur(CONFIG.caution)}${S.story?"\nFlyer partagé en story avec @"+CONFIG.snap+" : oui":""}
+Caution : ${eur(CONFIG.caution)}${S.story&&S.formule!=="sem"?"\nFlyer partagé en story avec @"+CONFIG.snap+" : oui":""}
 Nom : ${name}
 Tél : ${$("iTel").value.trim()}${snap?"\nSnap : "+snap:""}`;
   $("okMsg").textContent=""; $("fs1").className="fstep on"; $("fn1").textContent="1"; $("snapSteps").className="fstep wait"; $("copy").className="btn big"; $("copy").textContent="📋 Copier mon message";
