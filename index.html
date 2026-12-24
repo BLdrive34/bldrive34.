@@ -748,38 +748,36 @@ $("snapLink").addEventListener("click",()=>{ copyMsg(); });
   const glowM=new THREE.MeshBasicMaterial({color:lin(0x86d4ff),transparent:true,opacity:.12});
   const glow=new THREE.Mesh(new THREE.RingGeometry(2.6,3.0,128),glowM); glow.rotation.x=-Math.PI/2; glow.position.y=.003; scene.add(glow);
 
-  /* modèle 3D fourni : remplace la voiture stylisée une fois chargée */
+  /* modèle 3D de la Golf : remplace la voiture stylisée une fois chargé */
   (async()=>{
     try{
-      if(!window.CAR_B64){ await new Promise((ok,ko)=>{ const sc=document.createElement("script"); sc.src="car.js"; sc.onload=ok; sc.onerror=ko; document.head.appendChild(sc); }); }
-      const bin=atob(window.CAR_B64); const u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
-      let buf=u8.buffer; const h=u8;
-      if(h[0]===0x1f&&h[1]===0x8b){ if(!("DecompressionStream" in window)) return; buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(); }
+      if(!window.GOLF_DATA){ await new Promise((ok,ko)=>{ const sc=document.createElement("script"); sc.src="golf.js"; sc.onload=ok; sc.onerror=ko; document.head.appendChild(sc); }); }
+      const D=window.GOLF_DATA; window.GOLF_DATA=null;
+      const bin=atob(D.bin); const u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+      if(!("DecompressionStream" in window)) return;
+      const buf=await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
       const L=new DataView(buf).getUint32(0,true);
       const meta=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,L)));
       const base=4+L, lo=meta.lo, sp=meta.span;
-      const trimG=new THREE.MeshStandardMaterial({color:lin(0x1b1d20),metalness:.7,roughness:.28});
-      const plate=new THREE.MeshStandardMaterial({color:lin(0xeeeeee),roughness:.5});
-      const rubber=new THREE.MeshStandardMaterial({color:lin(0x111112),roughness:.9});
-      const alloy=new THREE.MeshStandardMaterial({color:lin(0x2a2d31),metalness:.9,roughness:.3});
-      /* phares avant : verre clair + signature LED blanche */
-      const hlens=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:0,clearcoat:1,transparent:true,opacity:.16,depthWrite:false});
-      const drl=new THREE.MeshStandardMaterial({color:lin(0xdfe9f2),metalness:.6,roughness:.25,emissive:lin(0xe8f4ff),emissiveIntensity:1.5});
-      /* feux arrière : verre rouge fumé + barre LED en L qui brille */
-      const rlens=new THREE.MeshPhysicalMaterial({color:lin(0x4a0208),metalness:.15,roughness:.04,clearcoat:1,clearcoatRoughness:.01,transparent:true,opacity:.62,emissive:lin(0x1c0002),depthWrite:false,envMapIntensity:1.4});
-      /* boîtier intérieur du feu : réflecteur chromé rouge sombre visible à travers le verre */
-      const housing=new THREE.MeshStandardMaterial({color:lin(0x2a0306),metalness:1,roughness:.22,emissive:lin(0x140001)});
-      const glowCore=new THREE.SpriteMaterial({map:null,color:new THREE.Color(1,.32,.2),blending:THREE.AdditiveBlending,transparent:true,opacity:.85,depthWrite:false,toneMapped:false});
-      const led=new THREE.MeshBasicMaterial({color:new THREE.Color(1,.14,.1),toneMapped:false});
-      const MAT={blinn1SG:paint,blinn8SG:paint,blinn3SG:glass,hlens:hlens,blinn2SG:black,blinn4SG:trimG,blinn6SG:black,blinn7SG:spokeMat,
-        blinn10SG:plate,lambert6SG:drl,blinn5SG:rlens,blinn9SG:led,initialShadingGroup:rimMat,
-        lambert7SG:trim,lambert3SG:trim,lambert2SG:black,rim:alloy,tyre:rubber};
-      /* halo lumineux autour des LED */
+      const tl=new THREE.TextureLoader(), tex={};
+      for(const k in D.tex){ const t=tl.load(D.tex[k]); t.encoding=THREE.sRGBEncoding; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=4; tex[k]=t; }
+      /* carrosserie noire brillante */
+      const paintBlack=new THREE.MeshPhysicalMaterial({color:lin(0x0b0c0e),metalness:.5,roughness:.26,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1.1});
+      const plastic=new THREE.MeshStandardMaterial({color:lin(0x0e0f11),metalness:.1,roughness:.6});
+      const win=new THREE.MeshPhysicalMaterial({color:lin(0x05070a),metalness:.9,roughness:.05,clearcoat:1});
+      const hlens=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:0,clearcoat:1,transparent:true,opacity:.18,depthWrite:false});
+      const rlens=new THREE.MeshPhysicalMaterial({color:lin(0x4a0208),metalness:.15,roughness:.04,clearcoat:1,transparent:true,opacity:.7,emissive:lin(0x1c0002),depthWrite:false});
+      const led=new THREE.MeshBasicMaterial({color:new THREE.Color(1,.12,.1),toneMapped:false});
+      const dark=new THREE.MeshStandardMaterial({color:lin(0x202226),metalness:.6,roughness:.4});
+      const tm=(k,o)=>new THREE.MeshStandardMaterial(Object.assign({map:tex[k],metalness:.3,roughness:.45},o||{}));
+      const badge=tm("badge"), rimT=tm("rim",{metalness:.6,roughness:.3}), tyreT=tm("tyre",{metalness:0,roughness:.9}), discT=tm("disc",{metalness:.7,roughness:.35});
+      const MAT={"1500011":paintBlack,"1500211":paintBlack,"1500121":plastic,"1500081":win,"1500021":hlens,"1500201":rlens,"1500191":led,
+        "1500101":badge,"1500151":badge,"1500161":badge,"1500171":badge,"10560021":rimT,"1500181":rimT,"10560011":tyreT,"10560001":discT,"10560041":dark};
+      /* halo des feux arrière */
       const cv=document.createElement("canvas"); cv.width=cv.height=64; const cx=cv.getContext("2d");
       const gr=cx.createRadialGradient(32,32,0,32,32,32); gr.addColorStop(0,"rgba(255,255,255,1)"); gr.addColorStop(.25,"rgba(255,255,255,.55)"); gr.addColorStop(1,"rgba(255,255,255,0)");
       cx.fillStyle=gr; cx.fillRect(0,0,64,64); const glowTex=new THREE.CanvasTexture(cv);
-      const glowRed=new THREE.SpriteMaterial({map:glowTex,color:new THREE.Color(1,.05,.06),blending:THREE.AdditiveBlending,transparent:true,opacity:.55,depthWrite:false,toneMapped:false});
-      const glowWhite=new THREE.SpriteMaterial({map:glowTex,color:new THREE.Color(.75,.85,1),blending:THREE.AdditiveBlending,transparent:true,opacity:.22,depthWrite:false,toneMapped:false});
+      const glowRed=new THREE.SpriteMaterial({map:glowTex,color:new THREE.Color(1,.05,.06),blending:THREE.AdditiveBlending,transparent:true,opacity:.5,depthWrite:false,toneMapped:false});
       const g=new THREE.Group(), halos=new THREE.Group();
       for(const c of meta.chunks){
         const q=new Int16Array(buf,base+c.p,c.n*3), pos=new Float32Array(c.n*3);
@@ -787,25 +785,20 @@ $("snapLink").addEventListener("click",()=>{ copyMsg(); });
         const geo=new THREE.BufferGeometry();
         geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
         geo.setAttribute("normal",new THREE.BufferAttribute(new Int8Array(buf,base+c.nr,c.n*3),3,true));
+        if(c.uv!=null){ const uq=new Uint16Array(buf,base+c.uv,c.n*2), uv=new Float32Array(c.n*2);
+          for(let i=0;i<c.n*2;i++){ const k=i%2; uv[i]=c.ulo[k]+uq[i]/65535*c.usp[k]; }
+          geo.setAttribute("uv",new THREE.BufferAttribute(uv,2)); }
         geo.setIndex(new THREE.BufferAttribute(new Uint16Array(buf,base+c.i,c.t*3),1));
-        const mesh=new THREE.Mesh(geo,MAT[c.m]||black);
-        mesh.castShadow = c.m==="blinn1SG"||c.m==="tyre";
-        if(c.m==="blinn5SG"||c.m==="hlens") mesh.renderOrder=2;
+        const mesh=new THREE.Mesh(geo,MAT[c.m]||plastic);
+        mesh.castShadow = c.m==="1500011"||c.m==="10560011";
+        if(c.m==="1500201"||c.m==="1500021") mesh.renderOrder=2;
         g.add(mesh);
-        if(c.m==="blinn5SG"){
-          /* copie du verre légèrement en retrait = fond du feu */
-          const nr=new Int8Array(buf,base+c.nr,c.n*3), ip=new Float32Array(c.n*3);
-          for(let i=0;i<c.n*3;i++) ip[i]=pos[i]-nr[i]/127*.045;
-          const hg=new THREE.BufferGeometry(); hg.setAttribute("position",new THREE.BufferAttribute(ip,3)); hg.setAttribute("normal",geo.getAttribute("normal")); hg.setIndex(geo.getIndex());
-          const hm=new THREE.Mesh(hg,housing); hm.renderOrder=1; g.add(hm);
-        }
-        if(c.m==="blinn9SG"||c.m==="lambert6SG"){
-          const red=c.m==="blinn9SG", step=Math.max(1,Math.floor(c.n/(red?90:40))), seen=[];
+        if(c.m==="1500191"){
+          const step=Math.max(1,Math.floor(c.n/80)), seen=[];
           for(let i=0;i<c.n;i+=step){
             const x=pos[i*3],y=pos[i*3+1],z=pos[i*3+2];
-            if(seen.some(p=>Math.hypot(p[0]-x,p[1]-y,p[2]-z)<(red?.03:.06))) continue; seen.push([x,y,z]);
-            const s=new THREE.Sprite(red?glowRed:glowWhite); s.position.set(x,y,z+(red?.025:-.02)); s.scale.setScalar(red?.15:.16); s.renderOrder=3; halos.add(s);
-            if(red){ const k=new THREE.Sprite(glowCore); k.material.map=glowTex; k.position.set(x,y,z+.03); k.scale.setScalar(.045); k.renderOrder=4; halos.add(k); }
+            if(seen.some(p=>Math.hypot(p[0]-x,p[1]-y,p[2]-z)<.04)) continue; seen.push([x,y,z]);
+            const s=new THREE.Sprite(glowRed); s.position.set(x,y,z+.03); s.scale.setScalar(.14); s.renderOrder=3; halos.add(s);
           }
         }
       }
